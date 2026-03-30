@@ -92,6 +92,13 @@ augment(births_ar) %>% autoplot(.fitted,color="pink",linewidth=2)+
 augment(fertility_ar) %>% autoplot(.fitted,color="lightblue",linewidth=2)+
   geom_point(aes(X=Year,y=TFR),color="blue")
 
+#Plot of residual of each time series
+
+augment(births_ar) %>% autoplot(.resid)
+augment(births_ar) %>% ACF(.resid) %>% autoplot()
+
+augment(fertility_ar) %>% autoplot(.resid)
+augment(fertility_ar) %>% ACF(.resid) %>% autoplot()
 
 ###Forecast####
 # 
